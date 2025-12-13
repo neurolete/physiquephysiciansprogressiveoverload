@@ -2,32 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Physique Physicians™ – Progressive Overload</title>
 
-  <!-- Google Fonts -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <div class="page-bg"></div>
+  <div class="grain"></div>
+
   <div class="container">
 
-    <!-- BRAND HEADER -->
+    <!-- HEADER -->
     <header class="brand">
-      <div class="brand-mark">physique physicians<span class="tm">™</span></div>
+      <div class="brand-mark">
+        physique physicians<span class="tm">™</span>
+      </div>
 
       <div class="subtitle-stack">
         <div class="subtitle-line">STRENGTH TRAINING PROTOCOLS</div>
-        <div class="divider-loader" aria-hidden="true"></div>
+        <div class="loader-inline" aria-hidden="true"></div>
         <div class="subtitle-line">PROGRESSIVE OVERLOAD</div>
       </div>
     </header>
 
+    <!-- GRID -->
     <main class="grid-layout">
 
       <!-- COLUMN 1 -->
@@ -35,202 +40,170 @@
         <div class="section-header">01 // WARM-UPS (WHAT TO DO + WHY)</div>
 
         <div class="cmd-item">
-          <span class="cmd-title">&gt; GOAL</span>
-          Get warm + prime the pattern + nervous system. Not “stretch until you’re loose.”
-          <span class="cmd-note">A stretched muscle isn’t a strong muscle.</span>
+          <span class="cmd-title">&gt; GET WARM</span>
+          To get warm, walk on the treadmill for <b>5–10 minutes</b> and then follow the
+          <b>5-minute warm-up video link</b> located at the <b>top of your training program</b>.
         </div>
 
         <div class="cmd-item">
-          <span class="cmd-title">&gt; GENERAL WARM-UP (IF YOU’RE COLD)</span>
-          Walk ~10 minutes to raise body temp (and yes, it bumps steps).
-        </div>
-
-        <div class="cmd-item">
-          <span class="cmd-title">&gt; BIG LIFTS: 5–3–3–1 (DON’T SKIP THE SINGLE)</span>
+          <span class="cmd-title">&gt; 5–3–3–1 WARM-UP METHOD</span>
+          Use this method for:
+          <ul class="bullets">
+            <li><b>RDL</b> and any <b>deadlift variation</b></li>
+            <li><b>Hip thrusts</b></li>
+            <li><b>Leg press</b></li>
+            <li><b>Squat</b> and any <b>squat variation</b></li>
+          </ul>
 
           <div class="mini-table">
-            <div class="mini-row"><span>GROOVE</span><span>Bar / very light</span></div>
-            <div class="mini-row"><span>SET 01</span><span>5 reps @ ~40–50%</span></div>
+            <div class="mini-row"><span>GROOVE</span><span>Bar / very light to groove the pattern</span></div>
+            <div class="mini-row"><span>SET 01</span><span>5 reps @ ~40–50% of your first working set</span></div>
             <div class="mini-row"><span>SET 02</span><span>3 reps heavier</span></div>
             <div class="mini-row"><span>SET 03</span><span>3 reps heavier</span></div>
-            <div class="mini-row strong"><span>SET 04</span><span>1 rep @ ~80–90% (primer)</span></div>
+            <div class="mini-row strong"><span>SET 04</span><span>1 rep @ ~80–90% of working weight (primer)</span></div>
           </div>
 
-          <div class="cmd-sub">
-            If you’re rushing: skip one of the “3s” before you skip the single.
+          <div class="microcopy subtle">
+            Do not skip the <b>single</b>. If you’re rushing, skip one of the “3s” before you skip the 1.
           </div>
         </div>
 
         <div class="cmd-item">
-          <span class="cmd-title">&gt; EXCEPTION</span>
-          Leg press still gets 5–3–3–1 even late in a workout (heavy + stable = people load it big).
+          <span class="cmd-title">&gt; ALL OTHER EXERCISES</span>
+          For all other exercises, <b>1 solid warm-up set</b> is sufficient:
+          use <b>60–70%</b> of the weight of your first working set for <b>5–7 reps</b>.
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="cmd-item">
+          <span class="cmd-title">&gt; WHY THIS MATTERS</span>
+          The goal is to get warm + prime the movement pattern and nervous system —
+          not to “stretch.” A stretched muscle isn’t a strong muscle.
         </div>
       </section>
 
       <!-- COLUMN 2 -->
       <section class="panel">
-        <div class="section-header">02 // PROGRESSIVE OVERLOAD LOGIC</div>
+        <div class="section-header">02 // OVERLOAD LOGIC</div>
 
-        <div class="logic-box top">OBJECTIVE: PROGRESSIVE OVERLOAD</div>
+        <div class="logic-box emphasis">
+          OBJECTIVE: PROGRESSIVE OVERLOAD
+        </div>
+
         <div class="arrow">↓</div>
 
-        <div class="logic-box">TOP SET: DID YOU HIT THE REP RANGE?</div>
+        <div class="logic-box">
+          TOP SET: DID YOU HIT THE REP RANGE?
+        </div>
 
-        <div class="tri-grid">
-          <div class="tri-card tri-bad">
+        <div class="tri-container">
+          <div class="tri-box bad">
             <div class="tri-title">BELOW RANGE</div>
             <div class="tri-sub">Load too heavy today</div>
-            <div class="tri-body">
-              Treat as an (overly heavy) warm-up.<br>
-              Reduce load ~5–10% and hit your top set.
+            <div class="tri-text">
+              Treat as additional warm-up.<br>
+              Reduce load → repeat top set.
             </div>
           </div>
 
-          <div class="tri-card tri-good">
+          <div class="tri-box good active">
             <div class="tri-title">IN RANGE</div>
             <div class="tri-sub">Perfect execution</div>
-            <div class="tri-body">
-              Work to <span class="em">technical failure</span> (clean form).<br>
-              Next: add reps until top of range, then add load.
+            <div class="tri-text">
+              Next session:<br>
+              Increase load <b>~3–5%</b>.
             </div>
           </div>
 
-          <div class="tri-card tri-mid">
+          <div class="tri-box neutral">
             <div class="tri-title">ABOVE RANGE</div>
             <div class="tri-sub">Under-loaded</div>
-            <div class="tri-body">
-              Stop early, treat it like a warm-up.<br>
-              Increase load ~5–10% and repeat top set.
+            <div class="tri-text">
+              Next session:<br>
+              Increase load <b>5–10%</b>.
             </div>
           </div>
         </div>
 
-        <div class="arrow down">↓</div>
+        <div class="arrow">↓</div>
 
-        <div class="logic-box footer-note">
-          REST 2–3 MIN → REPEAT SET TO TECHNICAL FAILURE (IF PRESCRIBED)
+        <div class="logic-footer">
+          REST <b>2–3 MIN</b> → REPEAT SET TO <b>TECHNICAL FAILURE</b> (IF PRESCRIBED)
+        </div>
+
+        <div class="microcopy subtle" style="margin-top:14px;">
+          Technical failure = the last rep you can complete with good form and technique.
+          Don’t chase extra reps if form gets sloppy.
         </div>
       </section>
 
       <!-- COLUMN 3 -->
       <section class="panel">
-        <div class="section-header">03 // CNS ACTIVATION (COMPOUND LIFTS)</div>
+        <div class="section-header">03 // REP TARGET → WHAT IT MEANS</div>
 
-        <!-- Restored “old” imagery vibe -->
-        <div class="brain-scan">
-          <div class="scan-noise" aria-hidden="true"></div>
-          <div class="scan-line" aria-hidden="true"></div>
+        <div class="microcopy">
+          Rep targets are <b>targets, not caps</b>. If you have clean reps left, do them.
+          Progress is judged over <b>weeks</b>, not one session (sleep, stress, cycle can swing performance).
         </div>
 
-        <div class="right-meta">
-          PROTOCOL: 5–3–3–1
-          <span class="pill">DON’T SKIP THE 1</span>
+        <div class="target-label">SELECT YOUR REP TARGET</div>
+
+        <div class="target-pills" id="ppTargets">
+          <button class="pill active" data-target="8"  data-floor="5"  data-ceil="8">8</button>
+          <button class="pill"        data-target="9"  data-floor="5"  data-ceil="9">9</button>
+          <button class="pill"        data-target="12" data-floor="9"  data-ceil="12">12</button>
+          <button class="pill"        data-target="15" data-floor="12" data-ceil="15">15</button>
+          <button class="pill"        data-target="20" data-floor="15" data-ceil="20">20</button>
+          <button class="pill"        data-target="25" data-floor="20" data-ceil="25">25</button>
         </div>
 
-        <div class="data-row"><span>SET 01</span><span>5 REPS @ ~40–50%</span></div>
-        <div class="data-row"><span>SET 02</span><span>3 REPS HEAVIER</span></div>
-        <div class="data-row"><span>SET 03</span><span>3 REPS HEAVIER</span></div>
-        <div class="data-row strong"><span>SET 04</span><span>1 REP @ ~80–90%</span></div>
-
-        <div class="micro-note">
-          This “single” primes the nervous system so your working set feels snappier and more stable.
-        </div>
-      </section>
-
-      <!-- FULL-WIDTH: REP RANGE LIBRARY -->
-      <section class="panel wide">
-        <div class="section-header">04 // REP RANGES (TARGETS, NOT CAPS)</div>
-
-        <div class="rep-grid">
-          <div class="rep-card">
-            <div class="rep-top">REP TARGET: 5–8</div>
-            <div class="rep-sub">Heavy-ish strength + hypertrophy</div>
-            <div class="rep-rule">If you can do 9+ clean → load was light.</div>
+        <div class="range-card">
+          <div class="range-top">
+            <div class="range-left">
+              <div class="range-label">WORKING RANGE</div>
+              <div class="range-value"><span id="floorRep">5</span>–<span id="ceilRep">8</span></div>
+            </div>
+            <div class="range-right">
+              <div class="range-label">TARGET</div>
+              <div class="range-value"><span id="targetRep">8</span></div>
+            </div>
           </div>
 
-          <div class="rep-card">
-            <div class="rep-top">REP TARGET: 9–12</div>
-            <div class="rep-sub">Classic hypertrophy zone</div>
-            <div class="rep-rule">Your 9th should feel close to your last if you’re doing it right.</div>
+          <div class="range-meter" aria-hidden="true">
+            <div class="meter-track"></div>
+            <div class="meter-fill" id="meterFill"></div>
+            <div class="meter-dot" id="meterDot"></div>
+            <div class="meter-ticks">
+              <span>floor</span><span>target</span><span>+ reps</span>
+            </div>
           </div>
 
-          <div class="rep-card">
-            <div class="rep-top">REP TARGET: 12–15</div>
-            <div class="rep-sub">Hypertrophy + volume tolerance</div>
-            <div class="rep-rule">Don’t chase reps if technique turns sloppy.</div>
+          <div class="rules">
+            <div class="rule">
+              <div class="rule-k">If you hit <b>target+</b> with clean form</div>
+              <div class="rule-v">Next session: increase load <b>~3–5%</b></div>
+            </div>
+            <div class="rule">
+              <div class="rule-k">If you’re <b>below the floor</b></div>
+              <div class="rule-v">Treat as warm-up → reduce load → repeat top set</div>
+            </div>
+            <div class="rule">
+              <div class="rule-k">If you could have done <b>way more</b></div>
+              <div class="rule-v">Stop early → treat as warm-up → go heavier for the real set</div>
+            </div>
           </div>
 
-          <div class="rep-card">
-            <div class="rep-top">REP TARGET: 15–20</div>
-            <div class="rep-sub">High-rep control + burn</div>
-            <div class="rep-rule">Expect some drop-off if you’re actually close to failure.</div>
-          </div>
-
-          <div class="rep-card">
-            <div class="rep-top">REP TARGET: 20–30</div>
-            <div class="rep-sub">Isolation / accessories</div>
-            <div class="rep-rule">Great for joints + mind-muscle if you keep it strict.</div>
+          <div class="microcopy subtle" id="exampleLine">
+            Example: If your program says <b>3×9</b>, your reps should live in <b>5–9</b> and sets shouldn’t drop below <b>5</b>.
           </div>
         </div>
 
-        <div class="callout">
-          Working sets = <span class="em">max-effort</span> to <span class="em">technical failure</span> (last rep with good form).
-          If you always hit exactly the target number every set (8/8/8 forever)… you’re not pushing.
-        </div>
-      </section>
+        <div class="divider" style="margin-top:18px;"></div>
 
-      <!-- FULL-WIDTH: CHECKER TOOL -->
-      <section class="panel wide">
-        <div class="section-header">05 // SHOULD YOU GO UP IN WEIGHT?</div>
-
-        <div class="tool">
-          <div class="tool-grid">
-            <label class="field">
-              <span class="label">Working weight (today)</span>
-              <input id="weight" type="number" inputmode="decimal" placeholder="e.g., 90" />
-              <span class="hint">Use whatever unit you train in (lb/kg).</span>
-            </label>
-
-            <label class="field">
-              <span class="label">Reps achieved (top set)</span>
-              <input id="reps" type="number" inputmode="numeric" placeholder="e.g., 10" />
-              <span class="hint">Top set = AMRAP to technical failure.</span>
-            </label>
-
-            <label class="field">
-              <span class="label">Prescribed rep range</span>
-              <select id="range">
-                <option value="5-8">5–8</option>
-                <option value="9-12" selected>9–12</option>
-                <option value="12-15">12–15</option>
-                <option value="15-20">15–20</option>
-                <option value="20-30">20–30</option>
-              </select>
-              <span class="hint">Targets are ranges, not caps.</span>
-            </label>
-
-            <label class="check">
-              <input id="failure" type="checkbox" />
-              <span>
-                I stopped at <span class="em">technical failure</span>
-                <span class="sub">(last rep I could do with good form)</span>
-              </span>
-            </label>
-          </div>
-
-          <div class="tool-actions">
-            <button id="calc" class="btn" type="button">Analyze</button>
-            <button id="reset" class="btn ghost" type="button">Reset</button>
-          </div>
-
-          <div id="result" class="result" aria-live="polite">
-            Enter your top set details → get a clear next-step.
-          </div>
-
-          <div class="result-foot">
-            Rule of thumb: don’t fall below ~50% of prescribed reps on your first working set (except true low-rep top sets).
-            Huge drop-offs often = rest too short, fueling off, or you weren’t actually close to failure earlier.
-          </div>
+        <div class="microcopy">
+          Triple progression: improve <b>control/technique</b> → add <b>reps</b> to the top of the range →
+          then add <b>weight</b> and repeat.
         </div>
       </section>
 
@@ -238,84 +211,40 @@
   </div>
 
   <script>
-    const elWeight = document.getElementById('weight');
-    const elReps = document.getElementById('reps');
-    const elRange = document.getElementById('range');
-    const elFail = document.getElementById('failure');
-    const elResult = document.getElementById('result');
+    (function () {
+      const pills = Array.from(document.querySelectorAll("#ppTargets .pill"));
+      const floorEl = document.getElementById("floorRep");
+      const ceilEl = document.getElementById("ceilRep");
+      const targetEl = document.getElementById("targetRep");
+      const exampleEl = document.getElementById("exampleLine");
 
-    function pct(n, p) { return Math.round((n * p) * 10) / 10; } // one decimal
-    function parseRange(v){
-      const [lo, hi] = v.split('-').map(Number);
-      return { lo, hi };
-    }
+      const fill = document.getElementById("meterFill");
+      const dot = document.getElementById("meterDot");
 
-    function render(type, title, body, rec){
-      elResult.className = 'result ' + type;
-      elResult.innerHTML = `
-        <div class="r-title">${title}</div>
-        <div class="r-body">${body}</div>
-        <div class="r-rec">${rec}</div>
-      `;
-    }
+      function setActive(btn) {
+        pills.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
 
-    document.getElementById('calc').addEventListener('click', () => {
-      const w = Number(elWeight.value);
-      const r = Number(elReps.value);
-      const { lo, hi } = parseRange(elRange.value);
-      const atFailure = elFail.checked;
+        const target = Number(btn.dataset.target);
+        const floor = Number(btn.dataset.floor);
+        const ceil = Number(btn.dataset.ceil);
 
-      if (!w || !r || r < 1) {
-        render('warn', 'Missing inputs',
-          'Add your working weight + reps achieved so we can actually make a call.',
-          'Then hit Analyze again.');
-        return;
+        floorEl.textContent = floor;
+        ceilEl.textContent = ceil;
+        targetEl.textContent = target;
+
+        // Meter: floor=10%, target=62%, +reps area to right
+        fill.style.width = "62%";
+        dot.style.left = "62%";
+
+        exampleEl.innerHTML =
+          `Example: If your program says <b>3×${target}</b>, your reps should live in <b>${floor}–${target}</b> and sets shouldn’t drop below <b>${floor}</b>.`;
       }
 
-      // BELOW RANGE
-      if (r < lo) {
-        render('bad', 'Below range → too heavy today',
-          `You hit <b>${r}</b> reps, but the target is <b>${lo}–${hi}</b>.`,
-          `Treat that as a heavy warm-up. Drop load about <b>5–10%</b> (≈ <b>${pct(w, 0.90)}–${pct(w, 0.95)}</b>) and do your real top set.`);
-        return;
-      }
-
-      // ABOVE RANGE
-      if (r > hi) {
-        render('mid', 'Above range → under-loaded',
-          `You hit <b>${r}</b> reps with a target of <b>${lo}–${hi}</b>. That’s a sign the load is too light.`,
-          `If you realized early, stop and treat it like a warm-up. Increase load about <b>5–10%</b> next attempt/session (≈ <b>${pct(w, 1.05)}–${pct(w, 1.10)}</b>).`);
-        return;
-      }
-
-      // IN RANGE
-      if (!atFailure) {
-        render('warn', 'In range… but not at technical failure',
-          `You landed in <b>${lo}–${hi}</b> (nice), but you checked that you stopped <b>before</b> technical failure.`,
-          `Keep the same load next time and push closer to true technical failure (clean form). That’s where the stimulus lives.`);
-        return;
-      }
-
-      // IN RANGE + technical failure
-      if (r >= hi) {
-        render('good', 'In range + at failure → increase load',
-          `You hit <b>${r}</b> reps at <b>technical failure</b> inside <b>${lo}–${hi}</b>. That’s the green light.`,
-          `Next session: increase load ~<b>3–5%</b> (≈ <b>${pct(w, 1.03)}–${pct(w, 1.05)}</b>) and rebuild reps.`);
-      } else {
-        render('good', 'In range + at failure → keep load, add reps',
-          `You hit <b>${r}</b> reps at <b>technical failure</b> in <b>${lo}–${hi}</b>. Perfect.`,
-          `Stay at the same load and aim to add <b>1 rep</b> next session. When you consistently reach the top of range, then add ~<b>3–5%</b>.`);
-      }
-    });
-
-    document.getElementById('reset').addEventListener('click', () => {
-      elWeight.value = '';
-      elReps.value = '';
-      elRange.value = '9-12';
-      elFail.checked = false;
-      elResult.className = 'result';
-      elResult.textContent = 'Enter your top set details → get a clear next-step.';
-    });
+      pills.forEach(btn => btn.addEventListener("click", () => setActive(btn)));
+      setActive(pills[0]);
+    })();
   </script>
 </body>
 </html>
+
