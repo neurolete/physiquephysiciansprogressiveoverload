@@ -574,3 +574,55 @@ body{
   .calc-grid{ grid-template-columns: 1fr; }
   .brand-mark{ font-size:44px; }
 }
+/* ===============================
+   Inline Dumbbell (replaces spinner)
+   =============================== */
+
+.db-inline{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db{
+  position: relative;
+  width: 42px;
+  height: 6px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 6px;
+
+  /* soft pink / silvery glow */
+  box-shadow:
+    0 0 6px rgba(242,199,211,0.45),
+    0 0 14px rgba(220,220,230,0.25);
+
+  animation: db-rock 3.5s ease-in-out infinite;
+}
+
+.db::before,
+.db::after{
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 16px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 3px;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 6px rgba(242,199,211,0.45);
+}
+
+.db::before{
+  left: -10px;
+}
+
+.db::after{
+  right: -10px;
+}
+
+@keyframes db-rock{
+  0%   { transform: rotate(-6deg); }
+  50%  { transform: rotate(6deg); }
+  100% { transform: rotate(-6deg); }
+}
