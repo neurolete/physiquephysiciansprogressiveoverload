@@ -56,11 +56,10 @@
           </ul>
 
           <div class="mini-table">
-            <div class="mini-row"><span>GROOVE</span><span>Bar / very light to groove the pattern</span></div>
-            <div class="mini-row"><span>SET 01</span><span>5 reps @ ~40–50% of your first working set</span></div>
-            <div class="mini-row"><span>SET 02</span><span>3 reps heavier</span></div>
-            <div class="mini-row"><span>SET 03</span><span>3 reps heavier</span></div>
-            <div class="mini-row strong"><span>SET 04</span><span>1 rep @ ~80–90% of working weight (primer)</span></div>
+            <div class="mini-row"><span>SET 01</span><span>5 reps @ 40–50% of 1st working set</span></div>
+            <div class="mini-row"><span>SET 02</span><span>3 reps @ 60% of 1st working set</span></div>
+            <div class="mini-row"><span>SET 03</span><span>3 reps @ 70% of 1st working set</span></div>
+            <div class="mini-row strong"><span>SET 04</span><span>1 rep @ 80–90% of 1st working set</span></div>
           </div>
 
           <div class="microcopy subtle">
@@ -144,21 +143,20 @@
 
         <div class="microcopy">
           Rep targets are <b>targets, not caps</b>. If you have clean reps left, do them.
-          Progress is judged over <b>weeks</b>, not one session (sleep, stress, cycle can swing performance).
         </div>
 
-        <div class="target-label">SELECT YOUR REP TARGET</div>
+        <div class="target-label">TAP THE REP TARGET YOU’RE WORKING IN</div>
 
         <div class="target-pills" id="ppTargets">
           <button class="pill active" data-target="8"  data-floor="5"  data-ceil="8">8</button>
-          <button class="pill"        data-target="9"  data-floor="5"  data-ceil="9">9</button>
-          <button class="pill"        data-target="12" data-floor="9"  data-ceil="12">12</button>
-          <button class="pill"        data-target="15" data-floor="12" data-ceil="15">15</button>
-          <button class="pill"        data-target="20" data-floor="15" data-ceil="20">20</button>
-          <button class="pill"        data-target="25" data-floor="20" data-ceil="25">25</button>
+          <button class="pill"        data-target="10" data-floor="6"  data-ceil="10">10</button>
+          <button class="pill"        data-target="12" data-floor="7"  data-ceil="12">12</button>
+          <button class="pill"        data-target="15" data-floor="9"  data-ceil="15">15</button>
+          <button class="pill"        data-target="20" data-floor="14" data-ceil="20">20</button>
         </div>
 
-        <div class="range-card">
+        <!-- MOVED UP CLOSER TO BUTTONS -->
+        <div class="range-card tight">
           <div class="range-top">
             <div class="range-left">
               <div class="range-label">WORKING RANGE</div>
@@ -170,32 +168,23 @@
             </div>
           </div>
 
-          <div class="range-meter" aria-hidden="true">
-            <div class="meter-track"></div>
-            <div class="meter-fill" id="meterFill"></div>
-            <div class="meter-dot" id="meterDot"></div>
-            <div class="meter-ticks">
-              <span>floor</span><span>target</span><span>+ reps</span>
-            </div>
-          </div>
-
-          <div class="rules">
+          <div class="rules tight">
             <div class="rule">
-              <div class="rule-k">If you hit <b>target+</b> with clean form</div>
+              <div class="rule-k"><b>If you can do target+</b> clean</div>
               <div class="rule-v">Next session: increase load <b>~3–5%</b></div>
             </div>
             <div class="rule">
-              <div class="rule-k">If you’re <b>below the floor</b></div>
+              <div class="rule-k"><b>If you’re below the floor</b></div>
               <div class="rule-v">Treat as warm-up → reduce load → repeat top set</div>
             </div>
             <div class="rule">
-              <div class="rule-k">If you could have done <b>way more</b></div>
+              <div class="rule-k"><b>If you could do way more</b></div>
               <div class="rule-v">Stop early → treat as warm-up → go heavier for the real set</div>
             </div>
           </div>
 
-          <div class="microcopy subtle" id="exampleLine">
-            Example: If your program says <b>3×9</b>, your reps should live in <b>5–9</b> and sets shouldn’t drop below <b>5</b>.
+          <div class="microcopy subtle" id="exampleLine" style="margin-top:12px;">
+            If your program says <b>3×8</b>, your reps should live in <b>5–8</b> and sets shouldn’t drop below <b>5</b>.
           </div>
         </div>
 
@@ -208,6 +197,46 @@
       </section>
 
     </main>
+
+    <!-- BOTTOM CALCULATOR (FULL WIDTH) -->
+    <section class="footer-panel">
+      <div class="footer-head">
+        <div class="footer-title">PROGRESSION CHECK</div>
+        <div class="footer-sub">Enter your top set details → get your next-step recommendation.</div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="calcWeight">Working weight (lbs or kg)</label>
+          <input id="calcWeight" type="number" inputmode="decimal" placeholder="e.g., 135" min="0" step="0.5">
+        </div>
+
+        <div class="calc-field">
+          <label for="calcReps">Reps achieved</label>
+          <input id="calcReps" type="number" inputmode="numeric" placeholder="e.g., 8" min="0" step="1">
+        </div>
+
+        <div class="calc-field check">
+          <label class="checkline">
+            <input id="calcFailure" type="checkbox">
+            <span>Did you reach <b>technical failure</b>?</span>
+          </label>
+          <div class="hint">Meaning: you couldn’t do another rep with good form & technique.</div>
+        </div>
+
+        <div class="calc-field">
+          <label>Rep target selected</label>
+          <div class="readonly" id="calcTargetReadout">8 (range 5–8)</div>
+        </div>
+      </div>
+
+      <div class="calc-output" id="calcOutput">
+        <div class="out-badge">RESULT</div>
+        <div class="out-text">Select a rep target above, then enter your weight + reps to get a recommendation.</div>
+        <div class="out-next" id="outNext"></div>
+      </div>
+    </section>
+
   </div>
 
   <script>
@@ -218,8 +247,74 @@
       const targetEl = document.getElementById("targetRep");
       const exampleEl = document.getElementById("exampleLine");
 
-      const fill = document.getElementById("meterFill");
-      const dot = document.getElementById("meterDot");
+      // Calculator elements
+      const calcWeight = document.getElementById("calcWeight");
+      const calcReps = document.getElementById("calcReps");
+      const calcFailure = document.getElementById("calcFailure");
+      const calcTargetReadout = document.getElementById("calcTargetReadout");
+      const calcOutput = document.getElementById("calcOutput");
+      const outNext = document.getElementById("outNext");
+
+      let current = { target: 8, floor: 5, ceil: 8 };
+
+      function roundNice(n) {
+        if (!isFinite(n)) return "";
+        // keep 0.5 granularity if user uses that
+        return (Math.round(n * 2) / 2).toString();
+      }
+
+      function recommend() {
+        const w = Number(calcWeight.value);
+        const r = Number(calcReps.value);
+        const hitFailure = !!calcFailure.checked;
+
+        const { floor, ceil } = current;
+
+        // Guard
+        if (!w || !r) {
+          calcOutput.querySelector(".out-text").textContent =
+            "Enter your working weight + reps achieved to get a recommendation.";
+          outNext.textContent = "";
+          return;
+        }
+
+        // Decision logic (PP-coded, simple and actionable)
+        if (r < floor) {
+          calcOutput.querySelector(".out-text").textContent =
+            `You were below the floor (${floor}). Today was too heavy. Treat it like a warm-up: reduce load and repeat your top set to land in ${floor}–${ceil}.`;
+          const next = w * 0.95;
+          outNext.textContent = `Suggested adjustment today: ~5% down → ${roundNice(next)} (then re-attempt).`;
+          return;
+        }
+
+        // If they did NOT reach technical failure, they likely stopped early
+        if (!hitFailure) {
+          calcOutput.querySelector(".out-text").textContent =
+            `You stopped before technical failure. Keep the same load next time and push the set closer to true technical failure while keeping form clean.`;
+          outNext.textContent = `Next session: same load (${roundNice(w)}).`;
+          return;
+        }
+
+        // In range and at failure → 3–5% jump
+        if (r >= floor && r <= ceil) {
+          calcOutput.querySelector(".out-text").textContent =
+            `Perfect. You hit the working range (${floor}–${ceil}) at technical failure. Next session: increase load ~3–5%.`;
+          const nextLow = w * 1.03;
+          const nextHigh = w * 1.05;
+          outNext.textContent = `Suggested next load: ${roundNice(nextLow)} to ${roundNice(nextHigh)}.`;
+          return;
+        }
+
+        // Above range and at failure → 5–10% jump
+        if (r > ceil) {
+          calcOutput.querySelector(".out-text").textContent =
+            `You exceeded the top of the range (${ceil}) with clean reps at technical failure. That load was under-loaded. Next session: increase ~5–10%.`;
+          const nextLow = w * 1.05;
+          const nextHigh = w * 1.10;
+          outNext.textContent = `Suggested next load: ${roundNice(nextLow)} to ${roundNice(nextHigh)}.`;
+          return;
+        }
+      }
 
       function setActive(btn) {
         pills.forEach(p => p.classList.remove("active"));
@@ -229,22 +324,29 @@
         const floor = Number(btn.dataset.floor);
         const ceil = Number(btn.dataset.ceil);
 
+        current = { target, floor, ceil };
+
         floorEl.textContent = floor;
         ceilEl.textContent = ceil;
         targetEl.textContent = target;
 
-        // Meter: floor=10%, target=62%, +reps area to right
-        fill.style.width = "62%";
-        dot.style.left = "62%";
-
         exampleEl.innerHTML =
-          `Example: If your program says <b>3×${target}</b>, your reps should live in <b>${floor}–${target}</b> and sets shouldn’t drop below <b>${floor}</b>.`;
+          `If your program says <b>3×${target}</b>, your reps should live in <b>${floor}–${target}</b> and sets shouldn’t drop below <b>${floor}</b>.`;
+
+        calcTargetReadout.textContent = `${target} (range ${floor}–${ceil})`;
+
+        recommend();
       }
 
       pills.forEach(btn => btn.addEventListener("click", () => setActive(btn)));
+
+      [calcWeight, calcReps, calcFailure].forEach(el => {
+        el.addEventListener("input", recommend);
+        el.addEventListener("change", recommend);
+      });
+
       setActive(pills[0]);
     })();
   </script>
 </body>
 </html>
-
