@@ -32,6 +32,60 @@
       </div>
     </header>
 
+    <!-- PROGRESSION CHECK (MOVED TO TOP) -->
+    <section class="panel calc-panel">
+      <div class="calc-head">
+        <div>
+          <div class="section-header calc-title">PROGRESSION CHECK</div>
+          <div class="calc-sub">Enter your top set details → get your next-step recommendation.</div>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <label class="field">
+          <span class="field-label">Working weight (lbs or kg)</span>
+          <input id="workWeight" class="input" type="number" inputmode="decimal" placeholder="e.g., 135" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Reps achieved</span>
+          <input id="repsAchieved" class="input" type="number" inputmode="numeric" placeholder="e.g., 8" />
+        </label>
+
+        <div class="field">
+          <span class="field-label">Prescribed reps (from your program)</span>
+          <select id="prescribedTarget" class="select" aria-label="Prescribed reps">
+            <option value="8">8 (range 5–8)</option>
+            <option value="10">10 (range 6–10)</option>
+            <option value="12">12 (range 7–12)</option>
+            <option value="15">15 (range 9–15)</option>
+            <option value="20">20 (range 14–20)</option>
+          </select>
+          <div class="hint">This dropdown is separate from the rep buttons in Column 3.</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Did you reach technical failure?</span>
+          <label class="toggle">
+            <input id="techFailure" type="checkbox" />
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-text">Yes</span>
+          </label>
+          <div class="hint">
+            Meaning: you couldn’t do another rep with good form & technique.
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div class="result-title">RESULT</div>
+        <div id="resultText" class="result-text">
+          Enter your working weight + reps achieved to get a recommendation.
+        </div>
+        <div id="resultMeta" class="result-meta"></div>
+      </div>
+    </section>
+
     <!-- GRID -->
     <main class="grid-layout">
 
@@ -208,54 +262,6 @@
 
     </main>
 
-    <!-- PROGRESSION CHECK -->
-    <section class="panel calc-panel">
-      <div class="calc-head">
-        <div class="section-header calc-title">PROGRESSION CHECK</div>
-        <div class="calc-sub">Enter your top set details → get your next-step recommendation.</div>
-      </div>
-
-      <div class="calc-grid">
-        <label class="field">
-          <span class="field-label">Working weight (lbs or kg)</span>
-          <input id="workWeight" class="input" type="number" inputmode="decimal" placeholder="e.g., 135" />
-        </label>
-
-        <label class="field">
-          <span class="field-label">Reps achieved</span>
-          <input id="repsAchieved" class="input" type="number" inputmode="numeric" placeholder="e.g., 8" />
-        </label>
-
-        <div class="field">
-          <span class="field-label">Did you reach technical failure?</span>
-          <label class="toggle">
-            <input id="techFailure" type="checkbox" />
-            <span class="toggle-track" aria-hidden="true"></span>
-            <span class="toggle-text">Yes</span>
-          </label>
-          <div class="hint">
-            Meaning: you couldn’t do another rep with good form & technique.
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="field-label">Rep target selected</span>
-          <div id="selectedTarget" class="pill">8 (range 5–8)</div>
-          <div class="hint">
-            Use the rep target buttons above (Column 3).
-          </div>
-        </div>
-      </div>
-
-      <div class="calc-result">
-        <div class="result-title">RESULT</div>
-        <div id="resultText" class="result-text">
-          Enter your working weight + reps achieved to get a recommendation.
-        </div>
-        <div id="resultMeta" class="result-meta"></div>
-      </div>
-    </section>
-
   </div>
 
   <script>
@@ -268,18 +274,20 @@
       20: { range: "14–20", floor: 14, top: 20 }
     };
 
-    let selected = 8;
+    /* ---------------------------
+       Column 3 (rep education only)
+    ---------------------------- */
+    let repExplainerSelected = 8;
 
     const repRangeEl = document.getElementById("repRange");
     const repTargetEl = document.getElementById("repTarget");
     const repBlurbEl  = document.getElementById("repBlurb");
     const repExampleEl = document.getElementById("repExample");
-    const selectedTargetEl = document.getElementById("selectedTarget");
 
     const tabs = Array.from(document.querySelectorAll(".rep-tab"));
 
-    function setSelectedTarget(t) {
-      selected = t;
+    function setRepExplainer(t) {
+      repExplainerSelected = t;
 
       tabs.forEach(btn => {
         const isActive = Number(btn.dataset.target) === t;
@@ -290,27 +298,29 @@
       const cfg = repMap[t];
       repRangeEl.textContent = cfg.range;
       repTargetEl.textContent = String(t);
-      selectedTargetEl.textContent = `${t} (range ${cfg.range})`;
 
       repBlurbEl.innerHTML =
         `If you can do <b>${t}+</b> clean → load was light.<br>Next session: increase load <b>~3–5%</b>.`;
 
       repExampleEl.innerHTML =
         `If your program says <b>3×${t}</b>, your reps should live in <b>${cfg.range}</b> and sets shouldn’t drop below <b>${cfg.floor}</b>.`;
-
-      runCalc();
     }
 
     tabs.forEach(btn => {
       btn.addEventListener("click", () => {
-        setSelectedTarget(Number(btn.dataset.target));
+        setRepExplainer(Number(btn.dataset.target));
       });
     });
 
-    // Calculator logic
+    setRepExplainer(8);
+
+    /* ---------------------------
+       Progression Check (separate dropdown)
+    ---------------------------- */
     const workWeight = document.getElementById("workWeight");
     const repsAchieved = document.getElementById("repsAchieved");
     const techFailure = document.getElementById("techFailure");
+    const prescribedTarget = document.getElementById("prescribedTarget");
     const resultText = document.getElementById("resultText");
     const resultMeta = document.getElementById("resultMeta");
 
@@ -322,16 +332,17 @@
       const w = Number(workWeight.value);
       const r = Number(repsAchieved.value);
       const tf = techFailure.checked;
+      const t = Number(prescribedTarget.value);
 
-      if (!w || !r) {
+      if (!w || !r || !t) {
         resultText.textContent = "Enter your working weight + reps achieved to get a recommendation.";
         resultMeta.textContent = "";
         return;
       }
 
-      const cfg = repMap[selected];
+      const cfg = repMap[t];
 
-      // "Floor" check (too heavy)
+      // Too heavy (below floor)
       if (r < cfg.floor) {
         const drop = Math.max(5, Math.min(15, Math.round(((cfg.floor - r) / cfg.floor) * 100)));
         resultText.innerHTML =
@@ -341,7 +352,7 @@
         return;
       }
 
-      // In-range but not technical failure: hold/load + push effort next time
+      // In-range but not technical failure
       if (r >= cfg.floor && r <= cfg.top && !tf) {
         resultText.innerHTML =
           `<b>In range — but stop-short.</b> Keep the same load next time and push closer to technical failure (clean reps).`;
@@ -350,7 +361,7 @@
         return;
       }
 
-      // In-range and hit technical failure: small increase
+      // In-range and hit technical failure
       if (r >= cfg.floor && r <= cfg.top && tf) {
         const upLow = pct(w * 0.03);
         const upHigh = pct(w * 0.05);
@@ -361,7 +372,7 @@
         return;
       }
 
-      // Above range: increase more (under-loaded)
+      // Above range (under-loaded)
       if (r > cfg.top) {
         const upLow = pct(w * 0.05);
         const upHigh = pct(w * 0.10);
@@ -372,18 +383,16 @@
         return;
       }
 
-      // Fallback
       resultText.textContent = "Log looks unusual — double-check inputs.";
       resultMeta.textContent = "";
     }
 
-    [workWeight, repsAchieved, techFailure].forEach(el => {
+    [workWeight, repsAchieved, techFailure, prescribedTarget].forEach(el => {
       el.addEventListener("input", runCalc);
       el.addEventListener("change", runCalc);
     });
 
-    setSelectedTarget(8);
+    runCalc();
   </script>
 </body>
 </html>
-
