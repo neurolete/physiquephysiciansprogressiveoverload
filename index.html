@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Physique Physicians™ – Progressive Overload</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="page-bg"></div>
+  <div class="grain"></div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="brand">
+      <div class="brand-mark">
+        physique physicians<span class="tm">™</span>
+      </div>
+
+      <div class="subtitle-stack">
+        <div class="subtitle-line">STRENGTH TRAINING PROTOCOLS</div>
+        <div class="loader-inline" aria-hidden="true"></div>
+        <div class="subtitle-line">PROGRESSIVE OVERLOAD</div>
+      </div>
+    </header>
+
+    <!-- PROGRESSION CHECK (MOVED TO TOP) -->
+    <section class="panel calc-panel">
+      <div class="calc-head">
+        <div>
+          <div class="section-header calc-title">PROGRESSION CHECK</div>
+          <div class="calc-sub">Enter your top set details → get your next-step recommendation.</div>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <label class="field">
+          <span class="field-label">Working weight (lbs or kg)</span>
+          <input id="workWeight" class="input" type="number" inputmode="decimal" placeholder="e.g., 135" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Reps achieved</span>
+          <input id="repsAchieved" class="input" type="number" inputmode="numeric" placeholder="e.g., 8" />
+        </label>
+
+        <div class="field">
+          <span class="field-label">Prescribed reps (from your program)</span>
+          <select id="prescribedTarget" class="select" aria-label="Prescribed reps">
+            <option value="8">8 (range 5–8)</option>
+            <option value="10">10 (range 6–10)</option>
+            <option value="12">12 (range 7–12)</option>
+            <option value="15">15 (range 9–15)</option>
+            <option value="20">20 (range 14–20)</option>
+          </select>
+          <div class="hint">This dropdown is separate from the rep buttons in Column 3.</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Did you reach technical failure?</span>
+          <label class="toggle">
+            <input id="techFailure" type="checkbox" />
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-text">Yes</span>
+          </label>
+          <div class="hint">
+            Meaning: you couldn’t do another rep with good form & technique.
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div class="result-title">RESULT</div>
+        <div id="resultText" class="result-text">
+          Enter your working weight + reps achieved to get a recommendation.
+        </div>
+        <div id="resultMeta" class="result-meta"></div>
+      </div>
+    </section>
+
+    <!-- GRID -->
+    <main class="grid-layout">
+
+      <!-- COLUMN 1 -->
+      <section class="panel">
+        <div class="section-header">01 // WARM-UPS (WHAT TO DO + WHY)</div>
+
+        <div class="cmd-item">
+          <span class="cmd-title">&gt; GET WARM</span>
+          Walk on the treadmill for <b>5–10 minutes</b>, then follow the <b>5-minute warm-up video link</b>
+          located at the <b>top of your training program</b>.
+        </div>
+
+        <div class="cmd-item">
+          <span class="cmd-title">&gt; 5–3–3–1 WARM-UP METHOD</span>
+          Use this method for:
+          <ul class="bullets">
+            <li><b>RDL</b> and any <b>deadlift variation</b></li>
+            <li><b>Hip thrusts</b></li>
+            <li><b>Leg press</b></li>
+            <li><b>Squat</b> and any <b>squat variation</b></li>
+          </ul>
+
+          <div class="warmup-table">
+            <div class="warmup-row">
+              <span class="tag">SET 01</span>
+              <span>5 reps @ 40–50% of 1st working set</span>
+            </div>
+            <div class="warmup-row">
+              <span class="tag">SET 02</span>
+              <span>3 reps @ 60% of 1st working set</span>
+            </div>
+            <div class="warmup-row">
+              <span class="tag">SET 03</span>
+              <span>3 reps @ 70% of 1st working set</span>
+            </div>
+            <div class="warmup-row strong">
+              <span class="tag">SET 04</span>
+              <span>1 rep @ 80–90% of 1st working set</span>
+            </div>
+          </div>
+
+          <div class="note">
+            Don’t skip the <b>single</b>. If you’re rushing, skip one of the “3s” before you skip the 1.
+          </div>
+        </div>
+
+        <div class="cmd-item">
+          <span class="cmd-title">&gt; ALL OTHER EXERCISES</span>
+          For all other exercises, <b>1 solid warm-up set</b> is enough:
+          use <b>60–70%</b> of your first working set weight for <b>5–7 reps</b>.
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="cmd-item">
+          <span class="cmd-title">&gt; WHY THIS MATTERS</span>
+          The goal is to get warm + prime the movement pattern and nervous system — not to “stretch.”
+          A stretched muscle isn’t a strong muscle.
+        </div>
+      </section>
+
+      <!-- COLUMN 2 -->
+      <section class="panel">
+        <div class="section-header">02 // OVERLOAD LOGIC</div>
+
+        <div class="logic-box logic-top">
+          <div class="logic-label">OBJECTIVE</div>
+          <div class="logic-title">PROGRESSIVE OVERLOAD</div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="logic-box logic-mid">
+          TOP SET: DID YOU HIT THE REP RANGE?
+        </div>
+
+        <div class="triple">
+          <div class="triple-box warn">
+            <div class="triple-title">BELOW RANGE</div>
+            <div class="triple-sub">Load too heavy today</div>
+            <div class="triple-body">
+              Treat as additional warm-up.<br>
+              Reduce load → repeat top set.
+            </div>
+          </div>
+
+          <div class="triple-box good">
+            <div class="triple-title">IN RANGE</div>
+            <div class="triple-sub">Perfect execution</div>
+            <div class="triple-body">
+              Next session:<br>
+              Increase load <b>~3–5%</b>.
+            </div>
+          </div>
+
+          <div class="triple-box light">
+            <div class="triple-title">ABOVE RANGE</div>
+            <div class="triple-sub">Under-loaded</div>
+            <div class="triple-body">
+              Next session:<br>
+              Increase load <b>5–10%</b>.
+            </div>
+          </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="logic-box logic-bottom">
+          REST 2–3 MIN → REPEAT SET TO TECHNICAL FAILURE (IF PRESCRIBED)
+        </div>
+
+        <div class="microcopy">
+          Technical failure = the last rep you can complete with good form and technique.
+          Don’t chase extra reps if form gets sloppy.
+        </div>
+      </section>
+
+      <!-- COLUMN 3 -->
+      <section class="panel">
+        <div class="section-header">03 // REP TARGETS (HOW TO USE THEM)</div>
+
+        <div class="rep-topline">
+          Tap the rep target you’re working in:
+        </div>
+
+        <div class="rep-tabs" role="tablist" aria-label="Rep targets">
+          <button class="rep-tab active" data-target="8" role="tab" aria-selected="true">8</button>
+          <button class="rep-tab" data-target="10" role="tab" aria-selected="false">10</button>
+          <button class="rep-tab" data-target="12" role="tab" aria-selected="false">12</button>
+          <button class="rep-tab" data-target="15" role="tab" aria-selected="false">15</button>
+          <button class="rep-tab" data-target="20" role="tab" aria-selected="false">20</button>
+        </div>
+
+        <div class="rep-card">
+          <div class="rep-card-top">
+            <div>
+              <div class="rep-small">WORKING RANGE</div>
+              <div id="repRange" class="rep-big">5–8</div>
+            </div>
+            <div class="rep-right">
+              <div class="rep-small">TARGET</div>
+              <div id="repTarget" class="rep-big">8</div>
+            </div>
+          </div>
+
+          <div id="repBlurb" class="rep-blurb">
+            If you can do <b>target+</b> clean → load was light.<br>
+            Next session: increase load <b>~3–5%</b>.
+          </div>
+
+          <div class="rep-rules">
+            <div class="rule">
+              <div class="rule-title">If you’re below the floor</div>
+              <div class="rule-body">Treat as warm-up → reduce load → repeat top set.</div>
+            </div>
+            <div class="rule">
+              <div class="rule-title">If you could do way more</div>
+              <div class="rule-body">Stop early → treat as warm-up → go heavier for the real set.</div>
+            </div>
+          </div>
+
+          <div id="repExample" class="rep-example">
+            If your program says <b>3×8</b>, your reps should live in <b>5–8</b> and sets shouldn’t drop below <b>5</b>.
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="triple-prog">
+          Triple progression: improve <b>control/technique</b> → add <b>reps</b> to the top of the range → then add <b>weight</b> and repeat.
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    // Rep targets map (PP version)
+    const repMap = {
+      8:  { range: "5–8",  floor: 5, top: 8 },
+      10: { range: "6–10", floor: 6, top: 10 },
+      12: { range: "7–12", floor: 7, top: 12 },
+      15: { range: "9–15", floor: 9, top: 15 },
+      20: { range: "14–20", floor: 14, top: 20 }
+    };
+
+    /* ---------------------------
+       Column 3 (rep education only)
+    ---------------------------- */
+    let repExplainerSelected = 8;
+
+    const repRangeEl = document.getElementById("repRange");
+    const repTargetEl = document.getElementById("repTarget");
+    const repBlurbEl  = document.getElementById("repBlurb");
+    const repExampleEl = document.getElementById("repExample");
+
+    const tabs = Array.from(document.querySelectorAll(".rep-tab"));
+
+    function setRepExplainer(t) {
+      repExplainerSelected = t;
+
+      tabs.forEach(btn => {
+        const isActive = Number(btn.dataset.target) === t;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+
+      const cfg = repMap[t];
+      repRangeEl.textContent = cfg.range;
+      repTargetEl.textContent = String(t);
+
+      repBlurbEl.innerHTML =
+        `If you can do <b>${t}+</b> clean → load was light.<br>Next session: increase load <b>~3–5%</b>.`;
+
+      repExampleEl.innerHTML =
+        `If your program says <b>3×${t}</b>, your reps should live in <b>${cfg.range}</b> and sets shouldn’t drop below <b>${cfg.floor}</b>.`;
+    }
+
+    tabs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        setRepExplainer(Number(btn.dataset.target));
+      });
+    });
+
+    setRepExplainer(8);
+
+    /* ---------------------------
+       Progression Check (separate dropdown)
+    ---------------------------- */
+    const workWeight = document.getElementById("workWeight");
+    const repsAchieved = document.getElementById("repsAchieved");
+    const techFailure = document.getElementById("techFailure");
+    const prescribedTarget = document.getElementById("prescribedTarget");
+    const resultText = document.getElementById("resultText");
+    const resultMeta = document.getElementById("resultMeta");
+
+    function pct(n) {
+      return Math.round(n * 10) / 10;
+    }
+
+    function runCalc() {
+      const w = Number(workWeight.value);
+      const r = Number(repsAchieved.value);
+      const tf = techFailure.checked;
+      const t = Number(prescribedTarget.value);
+
+      if (!w || !r || !t) {
+        resultText.textContent = "Enter your working weight + reps achieved to get a recommendation.";
+        resultMeta.textContent = "";
+        return;
+      }
+
+      const cfg = repMap[t];
+
+      // Too heavy (below floor)
+      if (r < cfg.floor) {
+        const drop = Math.max(5, Math.min(15, Math.round(((cfg.floor - r) / cfg.floor) * 100)));
+        resultText.innerHTML =
+          `<b>Too heavy for today.</b> Treat that as a warm-up and drop the load, then repeat your top set.`;
+        resultMeta.textContent =
+          `Suggested drop: ~${drop}% (aim to land back in ${cfg.range}).`;
+        return;
+      }
+
+      // In-range but not technical failure
+      if (r >= cfg.floor && r <= cfg.top && !tf) {
+        resultText.innerHTML =
+          `<b>In range — but stop-short.</b> Keep the same load next time and push closer to technical failure (clean reps).`;
+        resultMeta.textContent =
+          `Goal: your last rep should look like it’s basically the last clean rep you had.`;
+        return;
+      }
+
+      // In-range and hit technical failure
+      if (r >= cfg.floor && r <= cfg.top && tf) {
+        const upLow = pct(w * 0.03);
+        const upHigh = pct(w * 0.05);
+        resultText.innerHTML =
+          `<b>Perfect.</b> Next session, increase load slightly.`;
+        resultMeta.textContent =
+          `Suggested increase: ~3–5% → ${upLow}–${upHigh} more (same units).`;
+        return;
+      }
+
+      // Above range (under-loaded)
+      if (r > cfg.top) {
+        const upLow = pct(w * 0.05);
+        const upHigh = pct(w * 0.10);
+        resultText.innerHTML =
+          `<b>Under-loaded.</b> You exceeded the target range — go heavier next session.`;
+        resultMeta.textContent =
+          `Suggested increase: ~5–10% → ${upLow}–${upHigh} more (same units).`;
+        return;
+      }
+
+      resultText.textContent = "Log looks unusual — double-check inputs.";
+      resultMeta.textContent = "";
+    }
+
+    [workWeight, repsAchieved, techFailure, prescribedTarget].forEach(el => {
+      el.addEventListener("input", runCalc);
+      el.addEventListener("change", runCalc);
+    });
+
+    runCalc();
+  </script>
+</body>
+</html>
